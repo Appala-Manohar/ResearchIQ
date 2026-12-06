@@ -13,7 +13,14 @@ import {
   AppSetting
 } from '../types';
 
-const API_BASE = '/api/v1';
+const PRODUCTION_API_URL = 'https://researchiq-1u4x.onrender.com';
+
+const rawApiBase =
+  import.meta.env.VITE_API_URL?.trim() ||
+  (import.meta.env.PROD ? PRODUCTION_API_URL : '');
+
+const normalizedHost = rawApiBase.replace(/\/+$/, '').replace(/\/api\/v1$/, '');
+const API_BASE = normalizedHost ? `${normalizedHost}/api/v1` : '/api/v1';
 
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
